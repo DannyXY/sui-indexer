@@ -4135,6 +4135,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "mirai-annotations"
+version = "1.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c9be0862c1b3f26a88803c4a49de6889c10e608b3ee9344e6ef5b45fb37ad3d1"
+
+[[package]]
 name = "mockall"
 version = "0.11.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4198,7 +4204,7 @@ dependencies = [
  "enum-compat-util",
  "indexmap 2.11.4",
  "move-abstract-interpreter",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-proc-macros",
  "ref-cast",
  "serde",
@@ -4219,7 +4225,7 @@ dependencies = [
  "bcs",
  "move-binary-format",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-ir-types",
  "move-symbol-pool",
  "serde",
@@ -4234,7 +4240,7 @@ dependencies = [
  "anyhow",
  "indexmap 2.11.4",
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "petgraph 0.8.3",
  "serde-reflection",
 ]
@@ -4249,7 +4255,7 @@ dependencies = [
  "move-binary-format",
  "move-borrow-graph",
  "move-bytecode-verifier-meter",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-vm-config",
  "petgraph 0.8.3",
 ]
@@ -4260,7 +4266,7 @@ version = "0.1.0"
 source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e8853ecc316efd70a62762a07d04177"
 dependencies = [
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-vm-config",
 ]
 
@@ -4276,7 +4282,7 @@ dependencies = [
  "hex",
  "insta",
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "once_cell",
  "packed_struct",
  "serde",
@@ -4304,7 +4310,7 @@ dependencies = [
  "move-bytecode-source-map",
  "move-bytecode-verifier",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-ir-to-bytecode",
  "move-ir-types",
  "move-proc-macros",
@@ -4319,6 +4325,23 @@ dependencies = [
  "stacker",
  "tempfile",
  "vfs",
+]
+
+[[package]]
+name = "move-core-types"
+version = "0.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5098d3772a49a07680bfedfba10219c4f8163acf5bf56f1e4abd9f8df46b9a1f"
+dependencies = [
+ "anyhow",
+ "bcs",
+ "hex",
+ "mirai-annotations",
+ "once_cell",
+ "rand 0.8.5",
+ "ref-cast",
+ "serde",
+ "serde_bytes",
 ]
 
 [[package]]
@@ -4364,7 +4387,7 @@ dependencies = [
  "move-bytecode-verifier",
  "move-command-line-common",
  "move-compiler",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-ir-types",
  "move-trace-format",
  "petgraph 0.8.3",
@@ -4386,7 +4409,7 @@ dependencies = [
  "move-bytecode-source-map",
  "move-command-line-common",
  "move-compiler",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-coverage",
  "move-ir-types",
  "move-symbol-pool",
@@ -4403,7 +4426,7 @@ dependencies = [
  "move-binary-format",
  "move-bytecode-source-map",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-ir-to-bytecode-syntax",
  "move-ir-types",
  "move-symbol-pool",
@@ -4418,7 +4441,7 @@ dependencies = [
  "anyhow",
  "hex",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-ir-types",
  "move-symbol-pool",
 ]
@@ -4430,7 +4453,7 @@ source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e885
 dependencies = [
  "hex",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-symbol-pool",
  "once_cell",
  "serde",
@@ -4462,7 +4485,7 @@ version = "0.0.1"
 source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e8853ecc316efd70a62762a07d04177"
 dependencies = [
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "serde",
  "serde_json",
  "zstd 0.13.3",
@@ -4497,7 +4520,7 @@ source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e885
 dependencies = [
  "anyhow",
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-vm-profiler",
  "move-vm-types",
  "once_cell",
@@ -4511,7 +4534,7 @@ source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e885
 dependencies = [
  "bcs",
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-vm-profiler",
  "serde",
  "smallvec",
@@ -6948,12 +6971,15 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "async-trait",
+ "bcs",
  "clap",
  "diesel",
  "diesel-async",
  "diesel_migrations",
  "dotenvy",
+ "move-core-types 0.0.3",
  "sui-indexer-alt-framework",
+ "sui_types",
  "tokio",
  "url",
 ]
@@ -7471,7 +7497,7 @@ dependencies = [
  "fastcrypto",
  "move-binary-format",
  "move-bytecode-utils",
- "move-core-types",
+ "move-core-types 0.0.4",
  "schemars 0.8.22",
  "serde",
  "serde_json",
@@ -7493,7 +7519,7 @@ dependencies = [
  "move-binary-format",
  "move-bytecode-utils",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-disassembler",
  "move-ir-types",
  "mysten-metrics",
@@ -7554,7 +7580,7 @@ version = "1.57.2"
 source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e8853ecc316efd70a62762a07d04177"
 dependencies = [
  "bcs",
- "move-core-types",
+ "move-core-types 0.0.4",
  "serde",
  "sui-types",
  "thiserror 1.0.69",
@@ -7571,7 +7597,7 @@ dependencies = [
  "lru",
  "move-binary-format",
  "move-command-line-common",
- "move-core-types",
+ "move-core-types 0.0.4",
  "serde",
  "sui-types",
  "thiserror 1.0.69",
@@ -7626,7 +7652,7 @@ source = "git+https://github.com/MystenLabs/sui.git?branch=testnet#83e72a664e885
 dependencies = [
  "clap",
  "fastcrypto",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-vm-config",
  "schemars 0.8.22",
  "serde",
@@ -7683,7 +7709,7 @@ dependencies = [
  "itertools 0.13.0",
  "mime",
  "move-binary-format",
- "move-core-types",
+ "move-core-types 0.0.4",
  "mysten-network",
  "prometheus",
  "prost",
@@ -7771,7 +7797,7 @@ dependencies = [
  "moka",
  "move-binary-format",
  "move-bytecode-utils",
- "move-core-types",
+ "move-core-types 0.0.4",
  "mysten-metrics",
  "num_enum",
  "object_store",
@@ -7825,7 +7851,7 @@ dependencies = [
  "lru",
  "move-binary-format",
  "move-bytecode-utils",
- "move-core-types",
+ "move-core-types 0.0.4",
  "move-trace-format",
  "move-vm-profiler",
  "move-vm-test-utils",
@@ -7870,6 +7896,12 @@ dependencies = [
  "typed-store-error",
  "x509-parser",
 ]
+
+[[package]]
+name = "sui_types"
+version = "0.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f818edccede71338c4c0183e99257fbe4e22fe0bbae510b7442e1e9c3dfa4228"
 
 [[package]]
 name = "syn"

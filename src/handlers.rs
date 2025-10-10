@@ -19,17 +19,26 @@ impl Processor for TransactionDigestHandler {
 
     type Value = StoredTransactionDigest;
 
-    fn process(&self, checkpoint: &Arc<CheckpointData>) -> Result<Vec<Self::Value>> {
-        let checkpoint_seq = checkpoint.checkpoint_summary.sequence_number as i64;
+    fn process(&self, checkpoint: &Arc<CheckpointData>) -> anyhow::Result<Vec<Self::Value>> {
+        let mut results = vec![];
 
-        let digests = checkpoint.transactions.iter().map(|tx| {
-            StoredTransactionDigest {
-                tx_digest: tx.transaction.digest().to_string(),
-                checkpoint_sequence_number: checkpoint_seq,
+        for tx in &checkpoint.transactions {
+            let Some(events) = &tx.events else {
+                continue;
+            };
+
+            let checkpoint_timestamp_ms = checkpoint.checkpoint_summary.timestamp_ms as i64;
+            let checkpoint = checkpoint.checkpoint_summary.sequence_number as i64;
+            let digest = tx.transaction.digest();
+                println!("Digest {:?}\n",  digest);
+
+            for (index, ev) in events.data.iter().enumerate() {
+                println!("Event {:?}",  ev.type_.to_string());
+            //     let decoded: Result<Vec<u8>> = bcs::from_bytes(&ev.contents)?;
+            //     println!("Event {:?}",  decoded);
             }
-        }).collect();
-
-        Ok(digests)
+        }
+        Ok(results)
     }
 }
 #[async_trait::async_trait]

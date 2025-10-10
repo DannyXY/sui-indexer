@@ -48,7 +48,7 @@ async fn main() -> Result<()> {
     
     // Start the indexer and wait for completion
     let handle = cluster.run().await?;
-    handle.await?;
+    handle.await?;  
     
     Ok(())
 }

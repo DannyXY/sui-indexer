@@ -17,6 +17,7 @@ anyhow = "1.0"
 diesel = { version = "2.0", features = ["postgres", "r2d2"] }
 diesel-async = { version = "0.5", features = ["bb8", "postgres", "async-connection-wrapper"] }
 diesel_migrations = "2.0"
+bcs= "0.1.6"
 
 # Async traits
 async-trait = "0.1"
@@ -29,3 +30,5 @@ dotenvy = "0.15"
 
 # Command line parsing
 clap = { version = "4.0", features = ["derive"] }
+move-core-types = "0.0.3"
+sui_types = "0.0.1"
